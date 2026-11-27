@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Arsip Klasik & Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F3EDE0;
+      --ink-dark: #1E1C1A;
+      --accent-rust: #B84A27;
+      --accent-olive: #4A5D4E;
+      --accent-mustard: #D49A35;
+      --border-thick: 2px solid #1E1C1A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(#1E1C1A 0.5px, transparent 0.5px);
+      background-size: 20px 20px;
+      color: var(--ink-dark);
+      font-family: 'Courier Prime', monospace;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    /* Container Utama dengan Garis Tegas Gaya Koran / Poster Vintage */
+    .newspaper-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      background-color: var(--bg-paper);
+      border: 3px solid var(--ink-dark);
+      box-shadow: 8px 8px 0px var(--ink-dark);
+    }
+
+    /* Masthead / Header */
+    header {
+      border-bottom: 3px solid var(--ink-dark);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-top: 1px solid var(--ink-dark);
+      border-bottom: 1px solid var(--ink-dark);
+      padding: 6px 0;
+      margin-bottom: 14px;
+    }
+
+    h1.brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .tagline {
+      margin-top: 8px;
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    /* Sistem Vintage Bento Grid */
+    .vintage-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .grid-item {
+      padding: 24px;
+      border-bottom: var(--border-thick);
+      border-right: var(--border-thick);
+    }
+
+    /* Menghapus border kanan di elemen ujung baris */
+    .no-border-right {
+      border-right: none;
+    }
+
+    /* Kolom Hero (Kiri - 8 kolom) */
+    .hero-box {
+      grid-column: span 8;
+      background-color: #EFE6D5;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-rust);
+      color: #FFF;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      border: 1px solid var(--ink-dark);
+    }
+
+    .hero-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    /* Kolom Sidebar Edisi (Kanan - 4 kolom) */
+    .edition-box {
+      grid-column: span 4;
+      border-right: none;
+      background-color: var(--accent-mustard);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .edition-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1;
+      border-bottom: 2px solid var(--ink-dark);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* 3 Kolom Fitur / Katalog */
+    .card-col-4 {
+      grid-column: span 4;
+    }
+
+    .card-col-4 h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed var(--ink-dark);
+      padding-bottom: 6px;
+    }
+
+    .stamp-icon {
+      display: inline-block;
+      border: 2px solid var(--accent-olive);
+      color: var(--accent-olive);
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      transform: rotate(-3deg);
+      margin-bottom: 10px;
+    }
+
+    /* Form Kontak / Telegram Gaya Retro */
+    .contact-box {
+      grid-column: span 12;
+      border-right: none;
+      border-bottom: none;
+      background-color: #EAE1CE;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      background: #FAF6EE;
+      border: 2px solid var(--ink-dark);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.9rem;
+      color: var(--ink-dark);
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      background: #FFF;
+      box-shadow: 3px 3px 0px var(--accent-rust);
+    }
+
+    .btn-vintage {
+      background-color: var(--ink-dark);
+      color: var(--bg-paper);
+      border: 2px solid var(--ink-dark);
+      padding: 12px 22px;
+      font-family: 'Courier Prime', monospace;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-vintage:hover {
+      background-color: var(--accent-rust);
+      color: #FFF;
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0px var(--ink-dark);
+    }
+
+    #statusPesan {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--accent-olive);
+    }
+
+    footer {
+      border-top: 3px solid var(--ink-dark);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      background-color: var(--ink-dark);
+      color: var(--bg-paper);
+    }
+
+    /* Responsif Mobile */
+    @media (max-width: 768px) {
+      .hero-box, .edition-box, .card-col-4 {
+        grid-column: span 12;
+        border-right: none;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="newspaper-wrapper">
+    <!-- HEADER -->
+    <header>
+      <div class="meta-bar">
+        <span>Vol. IV — No. 28</span>
+        <span>Jakarta &bull; Nusantara</span>
+        <span>Edisi Arsip Digital</span>
+      </div>
+      <h1 class="brand-title">Studio Klasik &amp; Co.</h1>
+      <p class="tagline">"Merawat Estetika Masa Lampau untuk Karya Masa Kini"</p>
+    </header>
+
+    <!-- GRID UTAMA -->
+    <main class="vintage-grid">
+      
+      <!-- Hero Kiri -->
+      <section class="grid-item hero-box">
+        <span class="badge">Sorotan Utama</span>
+        <h2>Desain Tipografi Cetak &amp; Tata Letak Abadi</h2>
+        <p>
+          Kami menghadirkan kembali kehangatan kertas cetak analog ke dalam pengalaman web modern. 
+          Dibangun dengan struktur grid simetris, garis batas tegas, dan nuansa warna sepia yang otentik.
+        </p>
+        <br>
+        <a href="#form-kirim" style="text-decoration: none;">
+          <button class="btn-vintage" type="button">Kirim Telegram &rarr;</button>
+        </a>
+      </section>
+
+      <!-- Sidebar Kanan -->
+      <aside class="grid-item edition-box">
+        <div>
+          <span style="font-size: 0.75rem; font-weight: bold; text-transform: uppercase;">Edisi Terbatas</span>
+          <div class="edition-number">1974</div>
+        </div>
+        <p style="font-size: 0.85rem;">
+          <strong>Catatan Kurator:</strong> Setiap proyek dikerjakan secara presisi layaknya mesin tik manual dan mesin cetak letterpress.
+        </p>
+      </aside>
+
+      <!-- 3 Kartu Grid -->
+      <article class="grid-item card-col-4">
+        <span class="stamp-icon">ARSIP 01</span>
+        <h3>Kurasi Visual</h3>
+        <p style="font-size: 0.88rem;">
+          Pemilihan palet warna hangat dan kontras tinggi yang nyaman dibaca di berbagai ukuran layar.
+        </p>
+      </article>
+
+      <article class="grid-item card-col-4">
+        <span class="stamp-icon">ARSIP 02</span>
+        <h3>Sistem Grid</h3>
+        <p style="font-size: 0.88rem;">
+          Susunan kotak modular bergaya surat kabar klasik yang rapi, terstruktur, dan mudah dinavigasi.
+        </p>
+      </article>
+
+      <article class="grid-item card-col-4 no-border-right">
+        <span class="stamp-icon">ARSIP 03</span>
+        <h3>Koneksi Cloud</h3>
+        <p style="font-size: 0.88rem;">
+          Terhubung langsung dengan Google Apps Script sehingga formulir dapat langsung dicatat ke Google Sheets.
+        </p>
+      </article>
+
+      <!-- Form Interaktif -->
+      <section id="form-kirim" class="grid-item contact-box">
+        <div class="contact-grid">
+          <div>
+            <span class="badge" style="background: var(--accent-olive);">Meja Redaksi</span>
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 1.7rem; margin-bottom: 8px;">
+              Kirimkan Pesan Anda
+            </h2>
+            <p style="font-size: 0.9rem;">
+              Isi lembar telegram di samping untuk terhubung langsung dengan tim kami melalui server Google Apps Script.
+            </p>
+          </div>
+
+          <form id="vintageForm" onsubmit="kirimData(event)">
+            <div class="form-group">
+              <label for="nama">Nama Pengirim</label>
+              <input type="text" id="nama" name="nama" placeholder="Contoh: Raden Saleh" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Alamat Pos / Email</label>
+              <input type="email" id="email" name="email" placeholder="nama@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label for="pesan">Isi Telegram</label>
+              <textarea id="pesan" name="pesan" rows="2" placeholder="Tuliskan pesan singkat..." required></textarea>
+            </div>
+            <button type="submit" class="btn-vintage" id="btnSubmit">Kirim Sekarang</button>
+            <div id="statusPesan"></div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      &copy; 2026 Studio Klasik &amp; Co. &mdash; Ditenagai oleh Google Apps Script
+    </footer>
+  </div>
+
+  <script>
+    function kirimData(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      const statusEl = document.getElementById('statusPesan');
+      
+      btn.disabled = true;
+      btn.innerText = 'Mengirim...';
+      statusEl.innerText = '';
+
+      const payload = {
+        nama: document.getElementById('nama').value,
+        email: document.getElementById('email').value,
+        pesan: document.getElementById('pesan').value
+      };
+
+      // Memanggil fungsi backend Code.gs jika dijalankan di Google Apps Script
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            statusEl.innerText = res.pesan;
+            document.getElementById('vintageForm').reset();
+            btn.disabled = false;
+            btn.innerText = 'Kirim Sekarang';
+          })
+          .withFailureHandler(function(err) {
+            statusEl.style.color = '#B84A27';
+            statusEl.innerText = 'Gagal mengirim: ' + err.message;
+            btn.disabled = false;
+            btn.innerText = 'Kirim Sekarang';
+          })
+          .simpanPesan(payload);
+      } else {
+        // Fallback preview jika file HTML dibuka langsung di browser lokal
+        setTimeout(() => {
+          statusEl.innerText = 'Mode Pratinjau Lokal: Pesan dari ' + payload.nama + ' siap dikirim ke Google Apps Script!';
+          document.getElementById('vintageForm').reset();
+          btn.disabled = false;
+          btn.innerText = 'Kirim Sekarang';
+        }, 500);
+      }
+    }
+  </script>
+</body>
+</html>
